@@ -1,0 +1,19 @@
+{
+  "name": "language-translation-tool",
+  "version": "1.0.0",
+  "description": "Structured web-based language translation tool supporting Google Translate API, Microsoft Translator API, and a keyless fallback API, with copy and text-to-speech support.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "translation",
+    "google-translate",
+    "microsoft-translator",
+    "text-to-speech",
+    "nodejs"
+  ],
+  "license": "MIT"
+}

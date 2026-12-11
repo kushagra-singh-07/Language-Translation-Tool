@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Language Translation Tool</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Language Translation Tool</h1>
+          <p class="subtitle">
+            Translate text across languages with copy and text-to-speech support
+          </p>
+        </div>
+        <div class="provider-control">
+          <label for="providerSelect">API Provider</label>
+          <select id="providerSelect" aria-label="Translation API Provider">
+            <option value="auto">Auto (Server Default)</option>
+            <option value="google-free">Google Translate (No Key)</option>
+            <option value="google">Google Translate API (Key)</option>
+            <option value="microsoft">Microsoft Translator API (Key)</option>
+            <option value="mymemory">MyMemory (No Key)</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="translator-card">
+        <section class="language-bar" aria-label="Language selection">
+          <div class="select-group">
+            <label for="sourceLang">Source Language</label>
+            <select id="sourceLang"></select>
+          </div>
+
+          <button
+            id="swapBtn"
+            type="button"
+            class="icon-btn swap-btn"
+            title="Swap source and target languages"
+            aria-label="Swap source and target languages"
+          >
+            ⇄
+          </button>
+
+          <div class="select-group">
+            <label for="targetLang">Target Language</label>
+            <select id="targetLang"></select>
+          </div>
+        </section>
+
+        <section class="panels">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-label">Source Text</span>
+              <div class="panel-actions">
+                <button
+                  id="speakSourceBtn"
+                  type="button"
+                  class="secondary-btn"
+                  title="Listen to source text"
+                >
+                  🔊 Listen
+                </button>
+                <button
+                  id="clearBtn"
+                  type="button"
+                  class="secondary-btn"
+                  title="Clear text"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="sourceText"
+              placeholder="Enter text to translate..."
+              rows="7"
+              maxlength="5000"
+            ></textarea>
+            <div class="panel-footer">
+              <span id="charCount" class="muted">0 / 5000</span>
+              <span class="muted">Shortcut: Ctrl + Enter</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-label">Translated Text</span>
+              <div class="panel-actions">
+                <button
+                  id="speakTargetBtn"
+                  type="button"
+                  class="secondary-btn"
+                  title="Listen to translated text"
+                  disabled
+                >
+                  🔊 Listen
+                </button>
+                <button
+                  id="copyBtn"
+                  type="button"
+                  class="secondary-btn"
+                  title="Copy translated text"
+                  disabled
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+            <div
+              id="translatedOutput"
+              class="output-box"
+              aria-live="polite"
+              data-empty="true"
+            >Translation will appear here...</div>
+            <div class="panel-footer">
+              <span id="providerMeta" class="muted">Ready</span>
+              <span id="detectedLangMeta" class="muted"></span>
+            </div>
+          </div>
+        </section>
+
+        <div id="statusBanner" class="status-banner" role="alert" hidden></div>
+
+        <div class="translate-actions">
+          <div class="speech-controls" aria-label="Speech settings">
+            <label for="voiceSelect" class="speech-label">
+              Voice
+              <select id="voiceSelect" aria-label="Target speech voice">
+                <option value="">Auto (Best Available)</option>
+              </select>
+            </label>
+            <label for="speechRate" class="speech-label">
+              Speed
+              <select id="speechRate" aria-label="Speech speed">
+                <option value="0.8">0.8x (Slow)</option>
+                <option value="0.95" selected>0.95x (Clear)</option>
+                <option value="1.1">1.1x (Fast)</option>
+              </select>
+            </label>
+          </div>
+          <button id="translateBtn" type="button" class="primary-btn">
+            Translate
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
